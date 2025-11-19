@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 3 Responsive Grid Page</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+  }
+
+  .box {
+    padding: 20px;
+    border: 1px solid #333;
+    background: #D9CFC7;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* Layout for main section */
+  .content-row {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .subcontent-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* two equal columns */
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Responsive stacking */
+  @media(max-width: 768px) {
+    .content-row {
+      grid-template-columns: 1fr; /* sidebar stacks */
+    }
+
+    .subcontent-row {
+      grid-template-columns: 1fr; /* subcontent stacks */
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="box">Header</div>
+
+  <!-- Sidebar + Main Content -->
+  <div class="content-row">
+    
+    <div class="box">Sidebar</div>
+
+    <div class="box">
+      Main Content
+
+      <div class="subcontent-row">
+        <div class="box">Sub Content 1</div>
+        <div class="box">Sub Content 2</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="box">Footer</div>
+
+</div>
+
+</body>
+</html>
